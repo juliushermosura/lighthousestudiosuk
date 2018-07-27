@@ -50,8 +50,11 @@
 }
 .header {
   background: #fff;
-  margin: -10px -16px 20px -16px;
+  margin: -23px -23px 20px -23px;
   padding: 0px;
+}
+.header h2 {
+  margin: 0 8px;
 }
 .header>.card__title {
   /* padding: 0 16px */

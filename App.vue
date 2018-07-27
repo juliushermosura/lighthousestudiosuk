@@ -8,9 +8,9 @@
         v-model="drawer"
         app
       >
-        <v-toolbar dark flat class="transparent">
+        <v-toolbar light flat class="transparent">
           <v-list class="pa-0">
-            <v-list-tile avatar>
+            <v-list-tile avatar :to="`/profile/${username}`">
               <v-list-tile-avatar size="50" :color="getColor(role)">
                 <img v-if="userImage" :src="userImage" >
                 <span class="white--text headline" v-else> {{ initial }} </span>
@@ -147,16 +147,19 @@
         miniVariant: false,
         right: true,
         rightDrawer: false,
-        title: 'Lighthouse Studios Parcels',
+        // title: 'Lighthouse Studios Parcels',
+        title: '',
         name: '',
         role: '',
-        userImage: ''
+        userImage: '',
+        username: ''
       }
     },
     created () {
       let session = JSON.parse(window.localStorage.getItem('session'))
       if (session !== undefined) {
         this.name = session.name
+        this.username = session.username
         this.role = session.role
         this.userImage = session.user_image
         this.getMenu()
@@ -216,9 +219,14 @@
               link: '/messageboard'
             },
             {
+              icon: 'contact_mail',
+              title: 'Contacts',
+              link: '/contacts'
+            },
+            {
               icon: 'account_circle',
               title: 'Profile',
-              link: '/myprofile'
+              link: `/profile/${this.username}`
             },
             {
               icon: 'settings',
@@ -244,9 +252,14 @@
               link: '/messageboard'
             },
             {
+              icon: 'contact_mail',
+              title: 'Contacts',
+              link: '/contacts'
+            },
+            {
               icon: 'account_circle',
               title: 'Profile',
-              link: '/myprofile'
+              link: `/profile/${this.username}`
             },
             {
               icon: 'settings',
@@ -272,9 +285,14 @@
               link: '/messageboard'
             },
             {
+              icon: 'contact_mail',
+              title: 'Contacts',
+              link: '/contacts'
+            },
+            {
               icon: 'account_circle',
               title: 'Profile',
-              link: '/myprofile'
+              link: `/profile/${this.username}`
             },
             {
               icon: 'settings',
@@ -301,6 +319,7 @@
         this.name = val.name
         this.role = val.role
         this.userImage = val.user_image
+        this.username = val.username
       },
       closeAlert (val) {
         for (var x = 0; x < this.alertNotifications.length; x++) {
@@ -351,7 +370,7 @@
     margin-bottom: constant(safe-area-inset-bottom);
     margin-bottom: env(safe-area-inset-bottom);
   }
-  .badge__badge {
+  .v-badge__badge {
     top: -12px !important;
     right: -10px !important;
   }

@@ -2,14 +2,17 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import Dashboard from '@/components/Dashboard'
 import Users from '@/components/Users'
-import MyProfile from '@/components/MyProfile'
+import EditProfile from '@/components/EditProfile'
 import Profile from '@/components/Profile'
 import Settings from '@/components/Settings'
 import Parcels from '@/components/Parcels'
 import MessageBoard from '@/components/MessageBoards'
 import Login from '@/components/Login'
 import Register from '@/components/Register'
+import Messages from '@/components/Messages'
 import PageNotFound from '@/components/404'
+import NewTopic from '@/components/NewMessage'
+import Contacts from '@/components/Contacts'
 
 Vue.use(Router)
 
@@ -64,9 +67,9 @@ export default new Router({
       beforeEnter: requireAuth
     },
     {
-      path: '/myprofile',
-      name: 'MyProfile',
-      component: MyProfile,
+      path: '/editprofile',
+      name: 'EditProfile',
+      component: EditProfile,
       beforeEnter: requireAuth
     },
     {
@@ -76,9 +79,21 @@ export default new Router({
       beforeEnter: requireAuth
     },
     {
+      path: '/topics/*/*',
+      name: 'Messages',
+      component: Messages,
+      beforeEnter: requireAuth
+    },
+    {
       path: '/users',
       name: 'Users',
       component: Users,
+      beforeEnter: requireAuth
+    },
+    {
+      path: '/new/topic',
+      name: 'NewMessage',
+      component: NewTopic,
       beforeEnter: requireAuth
     },
     {
@@ -91,6 +106,12 @@ export default new Router({
       path: '/messageboard',
       name: 'MessageBoard',
       component: MessageBoard,
+      beforeEnter: requireAuth
+    },
+    {
+      path: '/contacts',
+      name: 'Contacts',
+      component: Contacts,
       beforeEnter: requireAuth
     },
     {

@@ -16,6 +16,7 @@
               max-width="500px"
               content-class="overflow_visible"
               persistent
+              scrollable
             >
               <v-btn 
                 slot="activator" 
@@ -25,7 +26,7 @@
                 Create New User
                 <v-icon right dark>person_add</v-icon>
               </v-btn>
-              <v-card>
+              <v-card style="height: 500px;">
                 <v-card-title>
                   <v-avatar
                     class="float_atop"
@@ -51,6 +52,13 @@
                 <v-card-text>
                   <v-container grid-list-md>
                     <v-layout wrap>
+                      <v-flex xs12 sm12 md12>
+                        <v-text-field 
+                          v-model="editedItem.username" 
+                          label="Username"
+                          prepend-icon="alternate_email" 
+                        ></v-text-field>
+                      </v-flex>
                       <v-flex xs12 sm12 md12>
                         <v-text-field 
                           v-model="editedItem.name" 
@@ -82,6 +90,20 @@
                           prepend-icon="room" 
                           single-line
                         ></v-select>
+                      </v-flex>
+                      <v-flex xs12 sm12 md12>
+                        <v-text-field 
+                          v-model="editedItem.company" 
+                          label="Company"
+                          prepend-icon="business" 
+                        ></v-text-field>
+                      </v-flex>
+                      <v-flex xs12 sm12 md12>
+                        <v-text-field 
+                          v-model="editedItem.position" 
+                          label="Position"
+                          prepend-icon="how_to_reg" 
+                        ></v-text-field>
                       </v-flex>
                       <v-flex xs12 sm12 md12>
                         <v-btn v-show="editedIndex > -1" color="error" @click="resetPasswd" block>Reset password</v-btn>
@@ -190,8 +212,11 @@
 }
 .header {
   background: #fff;
-  margin: -10px -16px 20px -16px;
+  margin: -23px -23px 20px -23px;
   padding: 0px;
+}
+.header h2 {
+  margin: 0 8px;
 }
 .header>.card__title {
   /* padding: 0 16px */
@@ -331,19 +356,26 @@ a {
         ],
         editedIndex: -1,
         editedItem: {
+          username: '',
           name: '',
           email: '',
           studio: '',
           role: '',
+          company: '',
+          position: '',
           avatar: ''
         },
         defaultItem: {
+          username: '',
           name: '',
           email: '',
           studio: '',
           role: '',
+          company: '',
+          position: '',
           avatar: ''
         },
+        photoIsLoaded: false,
         session: '',
         loadPhoto: function (val) {
           var reader = new FileReader()
@@ -352,26 +384,24 @@ a {
             d.$parent.$parent.$parent.$parent.editedItem.avatar = event.target.result
           }
           reader.readAsDataURL(val)
+          d.$parent.$parent.$parent.$parent.photoIsLoaded = true
         }
       }
     },
-
     computed: {
       formTitle () {
         return this.editedIndex === -1 ? 'New User' : 'Edit User'
       }
     },
-
     watch: {
       dialog (val) {
+        this.photoIsLoaded = true
         val || this.close()
       }
     },
-
     created () {
       this.initialize()
     },
-
     methods: {
       resetPasswd () {
         // var d = this
@@ -410,9 +440,12 @@ a {
             items.push({
               id: response.data.result[x].id,
               name: response.data.result[x].name,
+              username: response.data.result[x].username,
               avatar: response.data.result[x].user_image,
               email: response.data.result[x].email,
               studio: response.data.result[x].studio,
+              company: response.data.result[x].company,
+              position: response.data.result[x].position,
               role: response.data.result[x].role
             })
           }
@@ -491,6 +524,9 @@ a {
           axios.put(`${window.apiLink}users/${d.editedItem.id}`, {
             email: d.editedItem.email,
             name: d.editedItem.name,
+            username: d.editedItem.username,
+            company: d.editedItem.company,
+            position: d.editedItem.position,
             role: d.editedItem.role,
             studio: d.editedItem.studio
           }).then(function (res) {
@@ -501,7 +537,7 @@ a {
               id: uuid.v4()
             })
             d.close()
-            if (document.getElementById('uploadFile').files[0].value !== '') {
+            if (d.photoIsLoaded === true) {
               axios.post(
                 `${window.apiLink}users/photo/${d.editedItem.id}`,
                 data
@@ -509,6 +545,7 @@ a {
               }).catch(function (error2) {
                 console.log('error: ', error2)
               })
+              d.photoIsLoaded = false
             }
           }).catch(function (error) {
             console.log('error: ', error)
@@ -517,6 +554,9 @@ a {
           axios.post(`${window.apiLink}users/`, {
             email: d.editedItem.email,
             name: d.editedItem.name,
+            username: d.editedItem.username,
+            company: d.editedItem.company,
+            position: d.editedItem.position,
             role: d.editedItem.role,
             studio: d.editedItem.studio
           }).then(function (res) {
@@ -529,7 +569,7 @@ a {
               id: uuid.v4()
             })
             d.close()
-            if (document.getElementById('uploadFile').files[0].value !== '') {
+            if (d.photoIsLoaded === true) {
               axios.post(
                 `${window.apiLink}users/upload/${res.data.last_insert_id}`,
                 data
@@ -537,6 +577,7 @@ a {
               }).catch(function (error2) {
                 console.log('error: ', error2)
               })
+              d.photoIsLoaded = false
             }
           }).catch(function (error) {
             console.log('error: ', error)

@@ -365,8 +365,11 @@
 }
 .header {
   background: #fff;
-  margin: -10px -16px 20px -16px;
+  margin: -23px -23px 20px -23px;
   padding: 0px;
+}
+.header h2 {
+  margin: 0 8px;
 }
 .header>.card__title {
   /* padding: 0 16px */
@@ -575,7 +578,7 @@ a {
               notes: response.data.result[x].notes,
               received_on: response.data.result[x].created_at,
               collected: response.data.result[x].collected,
-              collected_on: response.data.result[x].updated_at
+              collected_on: response.data.result[x].collected_at
             })
           }
           d.loading3 = false
@@ -703,7 +706,7 @@ a {
                 notes: response.data.result[x].notes,
                 received_on: response.data.result[x].created_at,
                 collected: response.data.result[x].collected,
-                collected_on: response.data.result[x].updated_at
+                collected_on: response.data.result[x].collected_at
               })
             }
             d.loading3 = false
@@ -715,7 +718,7 @@ a {
               d.errorMessage = error.response.data.username
             } else {
               d.$emit('receiveAlertMessage', {
-                body: error.response.statusText,
+                body: error.response.message,
                 type: 'error',
                 id: uuid.v4()
               })

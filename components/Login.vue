@@ -12,7 +12,7 @@
                     <v-text-field 
                       prepend-icon="person" 
                       name="login" 
-                      label="Login" 
+                      label="Login email" 
                       id="username"
                       type="text"
                       :error="error"
